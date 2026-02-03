@@ -10,6 +10,7 @@
     <meta name="author" content="flexilecode" />
 
     <title>AAA</title>
+
     <!--! END:  Apps Title-->
     <!--! BEGIN: Favicon-->
     <link rel="shortcut icon" type="image/x-icon" href="{{asset('admin/assets/images/favicon.ico')}}" />

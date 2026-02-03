@@ -9,16 +9,15 @@ class Ourservices extends Model
 {
     use HasFactory;
 
-    protected $table = 'ourservices';
+    protected $table = 'our_services';
 
     protected $fillable = [
         'title',
-        'tag1',
-        'tag2',
-        'tag3',
-        'tag4',
-        'image',
-        'description',
-        'description2',
+        'des1',
+        'des2',
+        'des3',
+        'fc1',
+        'fc2',
+        'img',
     ];
 }

@@ -2,7 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\OurservicesController;
+use App\Http\Controllers\InvestorsController;
+
 use Symfony\Component\HttpFoundation\Request;
+
 Route::get('/', function () {
     return view('admin.login');
 });
@@ -28,10 +32,14 @@ Route::get('/about-us/edit/{id}', [PageController::class, 'edit'])->name('about-
 
 
 
+//Our Services
 
 Route::get('/our-services', function () {
     return view('admin.pages.our-services.index');
 });
+
+
+Route::get('/our-services', [OurservicesController::class, 'our_services'])->name('our-services');
 
 Route::get('/our-services/add', function () {
     return view('admin.pages.our-services.add');
@@ -41,10 +49,24 @@ Route::get('/our-services/edit', function () {
     return view('admin.pages.our-services.edit');
 });
 
+Route::get('/our-services/{id}/edit', [OurservicesController::class, 'edit'])
+     ->name('our-services.edit');
 
-Route::get('/investors', function () {
-    return view('admin.pages.investors.index');
-});
+Route::put('/our-services/{id}/update', [OurservicesController::class, 'update'])
+    ->name('our-services.update');
+
+
+Route::post('/our-services/store', [OurservicesController::class, 'store'])->name('our-services.store');
+
+
+
+// INVESTORS
+
+Route::get('/investors', [InvestorsController::class, 'investors'])
+    ->name('investors');
+
+Route::post('/investors/store', [InvestorsController::class, 'store'])->name('investors.store');
+
 
 Route::get('/investors/add', function () {
     return view('admin.pages.investors.add');
@@ -53,6 +75,15 @@ Route::get('/investors/add', function () {
 Route::get('/investors/edit', function () {
     return view('admin.pages.investors.edit');
 });
+
+Route::get('/investors/{id}/edit', [InvestorsController::class, 'edit'])
+    ->name('investors.edit');
+
+Route::put('/investors/{id}', [InvestorsController::class, 'update'])
+    ->name('investors.update');
+
+
+
 
 Route::get('/careers', function () {
     return view('admin.pages.careers.index');
@@ -78,8 +109,3 @@ Route::get('/contact-us/add', function () {
 Route::get('/contact-us/edit', function () {
     return view('admin.pages.contact-us.edit');
 });
-
-
-
-
-

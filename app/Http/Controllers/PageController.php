@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Lead;
-use Validator;
+use Illuminate\Support\Facades\Validator;
 use App\Models\AboutUs;
 
 class PageController extends Controller

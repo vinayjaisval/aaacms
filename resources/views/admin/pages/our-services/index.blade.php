@@ -7,11 +7,11 @@
             <div class="page-header">
                 <div class="page-header-left d-flex align-items-center">
                     <div class="page-header-title">
-                        <h5 class="m-b-10">About Us</h5>
+                        <h5 class="m-b-10">Our Services</h5>
                     </div>
                     <ul class="breadcrumb">
                         <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                        <li class="breadcrumb-item">About Us</li>
+                        <li class="breadcrumb-item">Services</li>
                     </ul>
                 </div>
                 <div class="page-header-right ms-auto">
@@ -23,8 +23,8 @@
                             </a>
                         </div>
                         <div class="d-flex align-items-center gap-2 page-header-right-items-wrapper">
-                          
-                            <a href="{{url('about-us/add')}}" class="btn btn-primary">
+
+                            <a href="{{url('our-services/add')}}" class="btn btn-primary">
                                 <i class="feather-plus me-2"></i>
                                 <span>Create</span>
                             </a>
@@ -37,7 +37,7 @@
                     </div>
                 </div>
             </div>
-           
+
             <!-- [ page-header ] end -->
             <!-- [ Main Content ] start -->
             <div class="main-content">
@@ -46,123 +46,120 @@
                         <div class="card stretch stretch-full">
                             <div class="card-body p-0">
                                 <div class="table-responsive">
-                                    <table class="table table-hover" id="leadList">
-                                        <thead>
-                                            <tr>
-                                                <th class="wd-30">
-                                                    <div class="btn-group mb-1">
-                                                        <div class="custom-control custom-checkbox ms-1">
-                                                            <input type="checkbox" class="custom-control-input" id="checkAllLead">
-                                                            <label class="custom-control-label" for="checkAllLead"></label>
-                                                        </div>
-                                                    </div>
-                                                </th>
-                                                <th>Lead</th>
-                                                <th>Email</th>
-                                                <th>Source</th>
-                                                <th>Phone</th>
-                                                <th>Date</th>
-                                                <th>Status</th>
-                                                <th class="text-end">Actions</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr class="single-item">
-                                                <td>
-                                                    <div class="item-checkbox ms-1">
-                                                        <div class="custom-control custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input checkbox" id="checkBox_1">
-                                                            <label class="custom-control-label" for="checkBox_1"></label>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <a href="leads-view.html" class="hstack gap-3">
-                                                        <div class="avatar-image avatar-md">
-                                                            <img src="assets/images/avatar/1.png" alt="" class="img-fluid">
-                                                        </div>
-                                                        <div>
-                                                            <span class="text-truncate-1-line">Alexandra Della</span>
-                                                        </div>
-                                                    </a>
-                                                </td>
-                                                <td><a href="apps-mail.html">alex@example.com</a></td>
-                                                <td>
-                                                    <div class="hstack gap-2">
-                                                        <div class="avatar-text avatar-sm">
-                                                            <i class="feather-facebook"></i>
-                                                        </div>
-                                                        <a href="javascript:void(0);">Facebook</a>
-                                                    </div>
-                                                </td>
-                                                <td><a href="tel:">(375) 9632 548</a></td>
-                                                <td>2023-04-05, 00:05PM</td>
-                                                <td>
-                                                    <select class="form-control" data-select2-selector="status">
-                                                        <option value="primary" data-bg="bg-primary">New</option>
-                                                        <option value="warning" data-bg="bg-warning">Working</option>
-                                                        <option value="success" data-bg="bg-success">Qualified</option>
-                                                        <option value="danger" data-bg="bg-danger">Declined</option>
-                                                        <option value="teal" data-bg="bg-teal">Customer</option>
-                                                        <option value="indigo" data-bg="bg-indigo" selected>Contacted</option>
-                                                    </select>
-                                                </td>
-                                                <td>
-                                                    <div class="hstack gap-2 justify-content-end">
-                                                        <a href="leads-view.html" class="avatar-text avatar-md">
-                                                            <i class="feather feather-eye"></i>
-                                                        </a>
-                                                        <div class="dropdown">
-                                                            <a href="javascript:void(0)" class="avatar-text avatar-md" data-bs-toggle="dropdown" data-bs-offset="0,21">
-                                                                <i class="feather feather-more-horizontal"></i>
-                                                            </a>
-                                                            <ul class="dropdown-menu">
-                                                                <li>
-                                                                    <a class="dropdown-item" href="javascript:void(0)">
-                                                                        <i class="feather feather-edit-3 me-3"></i>
-                                                                        <span>Edit</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li>
-                                                                    <a class="dropdown-item printBTN" href="javascript:void(0)">
-                                                                        <i class="feather feather-printer me-3"></i>
-                                                                        <span>Print</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li>
-                                                                    <a class="dropdown-item" href="javascript:void(0)">
-                                                                        <i class="feather feather-clock me-3"></i>
-                                                                        <span>Remind</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="dropdown-divider"></li>
-                                                                <li>
-                                                                    <a class="dropdown-item" href="javascript:void(0)">
-                                                                        <i class="feather feather-archive me-3"></i>
-                                                                        <span>Archive</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li>
-                                                                    <a class="dropdown-item" href="javascript:void(0)">
-                                                                        <i class="feather feather-alert-octagon me-3"></i>
-                                                                        <span>Report Spam</span>
-                                                                    </a>
-                                                                </li>
-                                                                <li class="dropdown-divider"></li>
-                                                                <li>
-                                                                    <a class="dropdown-item" href="javascript:void(0)">
-                                                                        <i class="feather feather-trash-2 me-3"></i>
-                                                                        <span>Delete</span>
-                                                                    </a>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            
-                                        </tbody>
-                                    </table>
+                                 <table class="table table-hover"
+       id="leadList"
+       style="table-layout: fixed; width: 100%;">
+
+    <thead>
+        <tr>
+            <th style="width:40px;">
+                <div class="btn-group mb-1">
+                    <div class="custom-control custom-checkbox ms-1">
+                        <input type="checkbox" class="custom-control-input" id="checkAllLead">
+                        <label class="custom-control-label" for="checkAllLead"></label>
+                    </div>
+                </div>
+            </th>
+
+            <th style="width:140px;">Title</th>
+            <th style="width:220px;">Description 1</th>
+            <th style="width:220px;">Description 2</th>
+            <th style="width:220px;">Description 3</th>
+            <th style="width:100px;">Flowchart 1</th>
+            <th style="width:100px;">Flowchart 2</th>
+            <th style="width:90px;">Image</th>
+            <th style="width:110px;">Date</th>
+            <th style="width:80px;" class="text-end">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach ($our_services as $value)
+        <tr class="single-item">
+
+            <!-- Checkbox -->
+            <td>
+                <div class="item-checkbox ms-1">
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox"
+                               class="custom-control-input checkbox"
+                               id="checkBox_{{ $value->id }}">
+                        <label class="custom-control-label"
+                               for="checkBox_{{ $value->id }}"></label>
+                    </div>
+                </div>
+            </td>
+
+            <!-- Title -->
+            <td style="white-space: normal; word-break: break-word;">
+                {{ $value->title }}
+            </td>
+
+            <!-- Description 1 -->
+            <td style="white-space: normal; word-break: break-word; line-height:1.5;">
+                {{ $value->des1 }}
+            </td>
+
+            <!-- Description 2 -->
+            <td style="white-space: normal; word-break: break-word; line-height:1.5;">
+                {{ $value->des2 }}
+            </td>
+
+            <!-- Description 3 -->
+            <td style="white-space: normal; word-break: break-word; line-height:1.5;">
+                {{ $value->des3 }}
+            </td>
+
+            <!-- Flowchart 1 -->
+            <td>
+                @if($value->fc1)
+                 
+                    <img src="{{ asset('uploads/ourservice/'.$value->fc1) }}" alt="" width="100px" height="100px">
+                @else
+                <img src="" alt="">
+                @endif
+            </td>
+
+            <!-- Flowchart 2 -->
+            <td>
+                @if($value->fc2)
+                    <a href="{{ asset('uploads/ourservice/'.$value->fc2) }}" target="_blank">
+                        View
+                    </a>
+                @else
+                    —
+                @endif
+            </td>
+
+            <!-- Image -->
+            <td>
+                @if($value->img)
+                    <img src="{{ asset('uploads/ourservice/'.$value->img) }}"
+                         style="max-width:40px; border-radius:6px;">
+                @else
+                    —
+                @endif
+            </td>
+
+            <!-- Date -->
+            <td>
+                {{ $value->created_at->format('Y-m-d') }}
+            </td>
+
+            <!-- Actions -->
+            <td class="text-end">
+                <a href="{{ route('our-services.edit', $value->id) }}"
+                   class="avatar-text avatar-md">
+                    <i class="feather feather-edit-3"></i>
+                </a>
+            </td>
+
+        </tr>
+        @endforeach
+    </tbody>
+</table>
+
+
                                 </div>
                             </div>
                         </div>
@@ -171,7 +168,7 @@
             </div>
             <!-- [ Main Content ] end -->
         </div>
-  @include('admin.layout.footer')
+        @include('admin.layout.footer')
     </main>
 
     @endsection

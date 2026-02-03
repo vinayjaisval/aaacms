@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Lead;
-use Validator;
-use App\Models\AboutUs;
-use App\Models\Ourservices;
+use Illuminate\Support\Facades\Validator;
+use App\Models\OurServices;
 
 
 class OurservicesController extends Controller
@@ -15,46 +14,62 @@ class OurservicesController extends Controller
 
 
 
-    public function about_us()
+    public function our_services()
     {
-        $about = Ourservices::all();
-        return view('admin.pages.about_us.index', compact('about'));
+        $our_services = OurServices::all();
+        return view('admin.pages.our-services.index', compact('our_services'));
     }
-    public function store(Request $request)
-    {
+  public function store(Request $request)
+{
+    $request->validate([
+        'title' => 'required|string|max:255',
+    ]);
 
+    $data = $request->only([
+        'title', 'des1', 'des2', 'des3', 'fc1', 'fc2', 'img'
+    ]);
 
-        $request->validate([
-            'title' => 'required|string|max:255',
+    // fc1 upload
+    if ($request->hasFile('fc1')) {
+        $file = $request->file('fc1');
+        $name = time() . '_fc1.' . $file->getClientOriginalExtension();
+        $file->move(public_path('uploads/ourservice'), $name);
+        $data['fc1'] = $name;
+    }
 
+    // fc2 upload
+    if ($request->hasFile('fc2')) {
+        $file = $request->file('fc2');
+        $name = time() . '_fc2.' . $file->getClientOriginalExtension();
+        $file->move(public_path('uploads/ourservice'), $name);
+        $data['fc2'] = $name;
+    }
+
+    // image upload
+    if ($request->hasFile('img')) {
+        $file = $request->file('img');
+        $name = time() . '_img.' . $file->getClientOriginalExtension();
+        $file->move(public_path('uploads/ourservice'), $name);
+        $data['img'] = $name;
+    }
+
+    if ($request->id) {
+        $services = OurServices::findOrFail($request->id);
+        $services->update($data);
+
+        return response()->json([
+            'message' => 'Services Updated Successfully',
+            'redirect' => route('our-services')
         ]);
+    } else {
+        OurServices::create($data);
 
-        $data = $request->only(['title', 'tag1', 'tag2', 'tag3', 'tag4', 'description', 'description2']);
-
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/about_us'), $filename);
-            $data['image'] = $filename;
-        }
-
-        if ($request->id) {
-            $aboutUs = Ourservices::findOrFail($request->id);
-            $aboutUs->update($data);
-            return response()->json([
-                'message' => 'About Us Updated Successfully',
-                'redirect' => route('about-us')
-            ]);
-        } else {
-
-        
-            Ourservices::create($data);
-            return response()->json([
-                'message' => 'About Us Created Successfully',
-                'redirect' => route('about-us')
-            ]);
-        }
+        return response()->json([
+            'message' => 'Services Created Successfully',
+            'redirect' => route('our-services')
+        ]);
     }
+}
 
 
 
@@ -62,38 +77,57 @@ class OurservicesController extends Controller
 
     public function edit($id)
     {
-        $aboutUs = Ourservices::findOrFail($id);
+        $services = OurServices::findOrFail($id);
 
-        return view('admin.pages.about_us.edit', compact('aboutUs'));
+        return view('admin.pages.our-services.edit', compact('services'));
     }
 
     // UPDATE DATA (AJAX)
-    public function update(Request $request, $id)
-    {
-        $validator = Validator::make($request->all(), [
-            'title'        => 'required|string|max:255',
-            'tag1'         => 'nullable|string|max:255',
-            'tag2'         => 'nullable|string|max:255',
-            'tag3'         => 'nullable|string|max:255',
-            'tag4'         => 'nullable|string|max:255',
-            'tag5'         => 'nullable|string|max:255',
-            'description'  => 'nullable|string',
-            'description2' => 'nullable|string',
-        ]);
+   public function update(Request $request, $id)
+{
+    $validator = Validator::make($request->all(), [
+        'title' => 'nullable|string|max:255',
 
-        if ($validator->fails()) {
-            return response()->json([
-                'errors' => $validator->errors()
-            ], 422);
-        }
+        
+       
+    ]);
 
-        $about = Ourservices::findOrFail($id);
-
-        $about->update($request->except('_token'));
-
+    if ($validator->fails()) {
         return response()->json([
-            'status' => true,
-            'message' => 'About Us updated successfully'
-        ]);
+            'errors' => $validator->errors()
+        ], 422);
     }
+
+    $our_services = OurServices::findOrFail($id);
+
+    $data = $request->only(['title', 'des1', 'des2', 'des3']);
+
+    if ($request->hasFile('fc1')) {
+        $file = $request->file('fc1');
+        $name = time().'_fc1.'.$file->getClientOriginalExtension();
+        $file->move(public_path('uploads/ourservice'), $name);
+        $data['fc1'] = $name;
+    }
+
+    if ($request->hasFile('fc2')) {
+        $file = $request->file('fc2');
+        $name = time().'_fc2.'.$file->getClientOriginalExtension();
+        $file->move(public_path('uploads/ourservice'), $name);
+        $data['fc2'] = $name;
+    }
+
+    if ($request->hasFile('img')) {
+        $file = $request->file('img');
+        $name = time().'_img.'.$file->getClientOriginalExtension();
+        $file->move(public_path('uploads/ourservice'), $name);
+        $data['img'] = $name;
+    }
+
+    $our_services->update($data);
+
+    return response()->json([
+        'status' => true,
+        'message' => 'Services updated successfully'
+    ]);
+}
 }
